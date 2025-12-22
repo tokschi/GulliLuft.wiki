@@ -1,14 +1,13 @@
-# GulliLuft
 https://thingspeak.mathworks.com/channels/2725739
 
-## Übersicht
+# Übersicht
 Gulliluft ist ein Projekt zum Messen des Wasserstands im Gulli der Tiefgarage unseres Hauses. Es nutzt Unltraschall zum Ermitteln des Verbleibenden Abstands zwischen Wasseroberfläche und Gullideckel. 
 Der Wasserstand wird an der Tiefgarageneinfahrt an einem großen Display angezeigt und per The Things Network (LoRaWAN) ins Internet eingespielt. Die Daten werden auf Thingspeak gesammelt und können dort von jedem life eingesehen werden. Zur Übersicht werden dort auch die letzten Regendaten und der Elbpegel mit angezeigt.
 Wer möchte kann sich in einer Google Group anmelden um Mails zu erhalten wenn der Wasserstand stark ansteigt oder bedrohlich hoch ist.
 
 Hier noch ein paar Bilder vom Projekt: https://drive.google.com/drive/folders/10WhRx9io1CfglKyBBGNbUIAr_NyplAew?usp=drive_link
 
-## Anleitung
+# Anleitung
 Bitte einfach einen Favorit auf die folgende Webseite anlegen und regelmäig vorbeischauen:
 https://thingspeak.mathworks.com/channels/2725739
 
@@ -27,7 +26,7 @@ Hier eine kurze Erklärung zu den Kacheln:
 * Field 5 Chart: die Messverzögerung sollte immer 0 sein (interessiert auch niemand, nur Heiko und mich falls mal etwas nicht funktioniert)
 (Leider werde ich die Fieldbezeichnungen nicht los, die müssen nun so durcheinander sein ;-)
 
-## Allgemeiner Aufbau
+# Allgemeiner Aufbau
 
 Die folgende Skizze zeigt eine Übersicht über die beteiligten Komponenten.
 ```mermaid
@@ -63,7 +62,7 @@ Das Ganze ist ein Wenig vereinfacht. Hinzu kommen folgende Komponenten:
 Im The Things Network werden zwar keine Daten gespeichert aber es lässt sich der Datenverkehr live beobachten. Hier für das Testgerät:
 <img width="1366" alt="TTN Testgerät" src="https://github.com/user-attachments/assets/d74a949b-62bd-47ec-a218-fc66ec1e1077" />
 
-## Sensor und Anzeigebox - Hardware
+# Sensor und Anzeigebox - Hardware
 Heiko hat sich um die ganze 'Mechanik' gekümmert. Er hat die Leerrohre und Kabel verlegt sowie Gehäuse und Sensor angebracht. Die Elektronik haben wir zwei Mal aufgebaut, einmal als Testschaltung auf einem Steckerboard zum Üben und Debuggen von Fehlern und dann ordentlich auf einer Platine für die Sensorbox. Deshalb sind viele Komponenten doppelt beschafft worden. Langfristig kann die Testschaltung auch als Ersatzteillieferant dienen. Das war uns wichtig, da es bei günstigen Komponenten oft schwierig ist nach ein paar Jahren baugleichen Ersatz zu besorgen und wir dann nicht wieder in die Entwicklung gehen wollen.
 
 Folgende Elektronikteile wurden Benötigt:
@@ -119,7 +118,7 @@ Wichtig ist hier die Verbindung von Pin 25 mit GND. Das Signalisiert der SW, das
 
 Das Netzteil liegt absichtlich in der Kabelrolle um die Übertragung etwas zu stören. Das machte aber keine Probleme. 
 
-## Software
+# Software
 Das Liligo Board wird ähnlich wie ein Arduino in C++ programmiert. Dazu wurde Visual Studio Code mit dem Plugin PlattformIO genutzt. Das Projekt wird unten genauer beschrieben.
 
 Hinzu kommen noch ein paar Matlabscripte auf Thingspeak für
@@ -129,7 +128,7 @@ Hinzu kommen noch ein paar Matlabscripte auf Thingspeak für
 
 Bei der folgenden Doku habe ich eine Menge von Copilot machen lassen. Also bitte nicht über die 'Werbetexte' wundern.
 
-#### Abhängigkeiten der Includes
+### Abhängigkeiten der Includes
 ```mermaid
 graph TD;
     main.cpp --> myLogging.h;
@@ -153,16 +152,16 @@ graph TD;
     end
 ```
 
-#### Benutzte Bibliotheken
+### Benutzte Bibliotheken
 - `Wire.h`: Bibliothek zur Kommunikation mit I2C-Geräten.
 - `SPI.h`: Bibliothek zur Kommunikation über SPI.
 - `LoRa.h`: Bibliothek zur Kommunikation über das LoRa-Netzwerk.
 
-### Das Hauptprogram main.cpp
+## Das Hauptprogram main.cpp
 
 Das Hauptprogramm `main.cpp` ist der Einstiegspunkt des GulliLuft-Projekts. Es initialisiert alle Komponenten (Sensoren, LoRa, RTC, Display, Buttons) und führt die Hauptlogik in einer kontinuierlichen Loop aus. Das Programm misst Distanz und Temperatur über RS485, sendet Daten über LoRaWAN an TTN, synchronisiert die Zeit und zeigt Informationen auf einem LED-Matrix-Display an.
 
-#### Setup-Funktion
+### Setup-Funktion
 - Initialisiert Logging (`setup_myLogging()`).
 - Setzt Produktions-/Entwicklungsmodus basierend auf Pin 25.
 - Konfiguriert LED-Matrix (Intensität, Textausrichtung).
@@ -170,36 +169,36 @@ Das Hauptprogramm `main.cpp` ist der Einstiegspunkt des GulliLuft-Projekts. Es i
 - Richtet RS485-Distanzsensor ein.
 - Startet TTN-LoRa-Kommunikation.
 
-#### Loop-Funktion
+### Loop-Funktion
 - Ruft `loop_TTN_Lora()` für LoRa-Event-Handling auf.
 - Handhabt Button-Presses: Button1 für Sensor-Test, Button2 für Testmodus (kürzere Intervalle).
 - Führt State-Machine für Distanz-/Temperatur-Messungen aus (States 0-4).
 - Aktualisiert LED-Matrix-Anzeige (Scrolltext, Distanz).
 - Sendet Daten an TTN basierend auf Intervallen.
 
-#### Wichtige Variablen
+### Wichtige Variablen
 - `distanceMm`, `temperature`: Gemessene Werte.
 - `SENS_STATE`: State für Sensor-Messungen.
 - `testMode`: Flag für Testmodus.
 - `TTN_data[]`: Datenpuffer für TTN-Upload.
 
-#### Abhängigkeiten
+### Abhängigkeiten
 - Alle Include-Dateien: `myLogging.h`, `RS485_distance.h`, `TTN_Lora.h`, etc.
 - Externe Bibliotheken: MD_Parola, RTClib, etc.
 
-#### Verwendung
+### Verwendung
 Das Programm läuft automatisch nach dem Hochladen. Für Debugging aktiviere Logs in `myLogging.h`. Im Testmodus werden kürzere TTN-Intervalle verwendet.
 
 Diese Struktur ermöglicht modulare Erweiterungen und zuverlässige IoT-Funktionalität.
 
-### TTN_Lora.h - TTN LoRa-Kommunikationsbibliothek für Arduino
+## TTN_Lora.h - TTN LoRa-Kommunikationsbibliothek für Arduino
 
-#### Übersicht
+### Übersicht
 Die Header-Datei `TTN_Lora.h` definiert Funktionen und Variablen für die Kommunikation mit The Things Network (TTN) über LoRa. Sie basiert auf der MCCI LoRaWAN LMIC-Bibliothek und handhabt OTAA-Join, Daten-Uploads, Zeit-Synchronisation und Event-Handling. Dies ermöglicht zuverlässige IoT-Kommunikation in Low-Power-Anwendungen wie ESP32-Boards.
 
 Die Bibliothek unterstützt Produktions- und Testmodi mit konfigurierbaren Intervallen.
 
-#### Ursprung
+### Ursprung
 Diese Implementierung basiert auf dem offiziellen MCCI LoRaWAN LMIC library Beispiel `ttn-otaa-network-time.ino` aus dem GitHub-Repository:
 - **Original-Repository**: [mcci-catena/arduino-lmic](https://github.com/mcci-catena/arduino-lmic)
 - **Beispiel-Datei**: [ttn-otaa-network-time.ino](https://github.com/mcci-catena/arduino-lmic/blob/master/examples/ttn-otaa-network-time/ttn-otaa-network-time.ino)
@@ -211,33 +210,33 @@ Die Datei wurde für das GulliLuft-Projekt angepasst und erweitert mit:
 - Konfigurierbare Übertragungsintervalle (TIME_SYNC_INTERVAL, TX_INTERVAL)
 - Dynamische Port-Auswahl (TTN_PORT vs TTN_PORT_DEVELOP)
 
-#### Funktionen und Variablen
-##### Globale Variablen und Konstanten
+### Funktionen und Variablen
+#### Globale Variablen und Konstanten
 - `timeSyncInterval`, `txInterval`: Intervalle für Zeit-Sync und Daten-Upload (in Sekunden).
 - `TTN_port`: Port für TTN-Nachrichten (1 für Produktion, 2 für Test).
 - `TTN_data[8]`: Puffer für Upload-Daten (16-Bit-Werte für Distanz/Temperatur).
 - `sendjob`: OS-Job für LoRa-Senden.
 
-##### Wichtige Funktionen
+#### Wichtige Funktionen
 - `void setup_TTN_Lora(bool testMode)`: Initialisiert LoRa, setzt Modus und startet OTAA-Join.
 - `void loop_TTN_Lora()`: Muss in der Hauptloop aufgerufen werden, um LoRa-Events zu verarbeiten.
 - `void TTN_adjust_times(uint32_t *pUserUTCTime)`: Passt Systemzeit und RTC basierend auf TTN-Zeit an.
 - `void onEvent(ev_t ev)`: Event-Handler für LoRa-Events (Join, Send, etc.).
 - `void TTN_send_task(osjob_t* j)`: Sendet Daten an TTN und triggert Zeit-Sync.
 
-##### Abhängigkeiten
+#### Abhängigkeiten
 - `<TimeLib.h>`: Für Zeit-Funktionen.
 - `<lmic.h>`, `<hal/hal.h>`: Für LoRaWAN.
 - `"TTN_Lora_Keys.h"`: Für Schlüssel.
 - `"myLogging.h"`: Für Logs.
 
-#### Verwendung
+### Verwendung
 1. Füge `#include "TTN_Lora.h"` ein.
 2. Rufe `setup_TTN_Lora(isDevMode)` in `setup()` auf.
 3. Rufe `loop_TTN_Lora()` in `loop()` auf.
 4. Fülle `TTN_data[]` mit Sensordaten und sende via `TTN_send_task(&sendjob)`.
 
-#### Hinweise
+### Hinweise
 - Verwendet Pins aus `lmic_pins` (NSS, RST, DIO).
 - OTAA-Join erfolgt automatisch.
 - Zeit-Sync über TTN für genaue RTC.
@@ -245,44 +244,44 @@ Die Datei wurde für das GulliLuft-Projekt angepasst und erweitert mit:
 
 Diese Bibliothek ist spezialisiert auf TTN und kann für andere LoRaWAN-Netze angepasst werden.
 
-### TTN_Lora_Keys.h - Schlüssel für TTN LoRa-Kommunikation
+## TTN_Lora_Keys.h - Schlüssel für TTN LoRa-Kommunikation
 
-#### Übersicht
+### Übersicht
 Die Header-Datei `TTN_Lora_Keys.h` enthält die kryptografischen Schlüssel für die Verbindung zu The Things Network (TTN). Sie definiert APPEUI, DEVEUI und APPKEY in den erforderlichen Endian-Formaten (Little-Endian für EUI, Big-Endian für KEY). Separate Schlüssel für Produktions- und Testmodi sind verfügbar.
 
 Dies stellt die Sicherheit der LoRa-Kommunikation sicher und sollte nicht in öffentliche Repositories committet werden.
 
-#### Definierte Schlüssel
+### Definierte Schlüssel
 - `prodAPPEUI`, `testAPPEUI`: Application EUI (Little-Endian).
 - `prodDEVEUI`, `testDEVEUI`: Device EUI (Little-Endian).
 - `prodAPPKEY`, `testAPPKEY`: Application Key (Big-Endian).
 
-#### Verwendung
+### Verwendung
 - Included in `TTN_Lora.h`.
 - die Schlüssel werden Automatisch basierend auf `isTTNTestMode` ausgewählt.
 - Die original Datei wird hier nicht eingecheckt. Stattdessen findest du hier nur die Datei `RS485_distance Template.h`. Passe deren Schlüssel an und benenne sie um.
 
-#### Hinweise
+### Hinweise
 - Halte Schlüssel geheim.
 - Für Produktion verwende eindeutige Schlüssel von TTN.
 
 Diese Datei ist essenziell für sichere TTN-Verbindungen.
 
-### RS485_distance.h - RS485 Distanzsensor-Bibliothek für Arduino
+## RS485_distance.h - RS485 Distanzsensor-Bibliothek für Arduino
 
-#### Übersicht
+### Übersicht
 Die Header-Datei `RS485_distance.h` definiert die `RS485_distance_Sensor`-Klasse für die Kommunikation mit einem RS485-basierten Distanzsensor (z.B. Ultraschall- oder Laser-Sensor). Sie ermöglicht das Lesen von Distanz- und Temperaturwerten über ein RS485-Protokoll mit Modbus-ähnlicher Kommunikation. Die Klasse handhabt die gesamte State-Machine für synchrone und asynchrone Messungen, einschließlich Fehlerbehandlung und CRC-Prüfung.
 
 Die Details zum Protokoll wurden hier entnommen:
 https://wiki.dfrobot.com/Ultrasonic_Ranging_Sensor_3m_SKU_SEN0591
 
-#### Funktionen und Methoden
+### Funktionen und Methoden
 Die Klasse verwendet eine State-Machine für die Kommunikation und unterstützt verschiedene Sensor-Register (z.B. für Distanz, Temperatur, Baudrate).
 
-##### Konstruktor
+#### Konstruktor
 - `RS485_distance_Sensor(byte SensorAddress)`: Erstellt ein Sensor-Objekt mit der angegebenen Adresse (1-254).
 
-##### Öffentliche Methoden
+#### Öffentliche Methoden
 - `boolean start_sens_RS485(byte RW, functionCode FCN, uint16_t &DATA)`: Startet eine synchrone Messung (RW: READ/WRITE, FCN: Register, DATA: Payload).
 - `boolean loop_sens_RS485()`: Muss in der Hauptloop aufgerufen werden, um die Kommunikation zu verarbeiten. Gibt `true` zurück, wenn beschäftigt.
 - `boolean get_sens_RS485_result(uint16_t &DATA)`: Holt das Ergebnis der Messung. Gibt `true` zurück, wenn erfolgreich.
@@ -290,21 +289,21 @@ Die Klasse verwendet eine State-Machine für die Kommunikation und unterstützt 
 - `void setup_sens_RS485()`: Initialisiert den Sensor (Baudrate, Winkel, Rauschreduzierung, Reichweite).
 - `void test_sens_RS485(int numberOfTests)`: Führt Tests mit verschiedenen Einstellungen durch (für Kalibrierung).
 
-##### Enums und Konstanten
+#### Enums und Konstanten
 - `functionCode`: Register wie `SENS_PROCESS_VAL` (Distanz), `SENS_TEMP_VAL` (Temperatur), `SENS_BAUDRATE` (Baudrate), etc.
 - `sensBaudrates`: Unterstützte Baudraten (z.B. BR_9600).
 - Konstanten: `TARGET_BAUDRATE`, `RXD2`, `TXD2`, `TIMEOUT_DELAY`, `TIME_COOLDOWN`.
 
-##### Geschützte Variablen
+#### Geschützte Variablen
 - `unsigned long serial2Time`: Zeitstempel für Timeouts.
 - `byte message[MESSAGE_LEN]`: Puffer für RS485-Nachrichten.
 - `byte STATE`: Aktueller Zustand der State-Machine.
 
-#### Abhängigkeiten
+### Abhängigkeiten
 - `<Arduino.h>`: Für Serial2 und Timing-Funktionen.
 - `"myLogging.h"`: Für Debug-Logs (z.B. `infof`).
 
-#### Verwendung
+### Verwendung
 1. Füge `#include "RS485_distance.h"` in deinen Sketch ein.
 2. Erstelle ein Sensor-Objekt: `RS485_distance_Sensor DS(0x01);`
 3. Initialisiere in `setup()`: `DS.setup_sens_RS485();`
@@ -317,7 +316,7 @@ Die Klasse verwendet eine State-Machine für die Kommunikation und unterstützt 
    ```
 5. Für asynchrone Messungen: `start_sens_RS485()`, dann `loop_sens_RS485()` und `get_sens_RS485_result()`.
 
-#### Hinweise
+### Hinweise
 - Verwendet Serial2 für RS485-Kommunikation (Pins RXD2=0, TXD2=4).
 - CRC16-Prüfung für Datenintegrität.
 - Timeout-Handling verhindert Hängenbleiben.
@@ -326,27 +325,27 @@ Die Klasse verwendet eine State-Machine für die Kommunikation und unterstützt 
 
 Diese Bibliothek ist spezialisiert auf RS485-Sensoren und kann für ähnliche Modbus-Geräte angepasst werden.
 
-### myLogging.h - Logging Utility für Arduino
+## myLogging.h - Logging Utility für Arduino
 
-#### Übersicht
+### Übersicht
 Die Header-Datei `myLogging.h` stellt eine einfache Logging-Utility für Arduino-Projekte bereit, die Nachrichten sowohl an den Serial-Monitor (für Debugging) als auch an ein SSD1306 OLED-Display ausgibt. Sie ermöglicht eine flexible Steuerung der Logging-Ebene und unterstützt verschiedene Ausgabeformate (mit oder ohne Zeilenumbruch, formatiert). Dies ist besonders nützlich für Embedded-Systeme wie ESP32-Boards, wo sowohl serielle Ausgaben als auch visuelle Anzeigen auf einem Display benötigt werden.
 
 Die Utility basiert auf der `ssd1306`-Bibliothek für OLED-Displays und integriert sich nahtlos in Arduino-Sketches.
 
-#### Funktionen und Makros
+### Funktionen und Makros
 Die Logging-Funktionalität wird durch Makros bereitgestellt, die je nach Logging-Ebene aktiviert oder deaktiviert werden. Die Ebene wird über das Präprozessor-Makro `#define LOG` gesteuert:
 
 - **LOG = 0**: Kein Logging (alle Makros sind leer).
 - **LOG = 1**: Grundlegendes Logging aktiviert.
 - **LOG > 1**: Zusätzliches Info-Logging aktiviert.
 
-##### Grundlegendes Logging (aktiv bei LOG > 0)
+#### Grundlegendes Logging (aktiv bei LOG > 0)
 Diese Makros geben Nachrichten an Serial und OLED aus:
 - `logln(...)`: Gibt eine Nachricht mit Zeilenumbruch aus (ähnlich `Serial.println`).
 - `logf(...)`: Gibt eine formatierte Nachricht aus (ähnlich `Serial.printf`).
 - `log(...)`: Gibt eine Nachricht ohne Zeilenumbruch aus (ähnlich `Serial.print`).
 
-##### Info-Logging (aktiv bei LOG > 1)
+#### Info-Logging (aktiv bei LOG > 1)
 Zusätzliche Makros für detaillierte Informationen:
 - `infoln(...)`: Info-Nachricht mit Zeilenumbruch.
 - `infof(...)`: Formatierte Info-Nachricht.
@@ -354,20 +353,20 @@ Zusätzliche Makros für detaillierte Informationen:
 
 Alle Makros verwenden das globale `Ssd1306Console`-Objekt `console` für die OLED-Ausgabe und `Serial` für den Monitor.
 
-#### Zeitformat
+### Zeitformat
 Ein vordefiniertes Zeitformat ist verfügbar:
 - `#define MY_TIME_FORMAT "%4d%02d%02d %02d:%02d:%02d"`: Format für Jahr, Monat, Tag, Stunde, Minute, Sekunde (z.B. für Logging mit Zeitstempeln).
 
-#### Initialisierung
+### Initialisierung
 - **setup_myLogging()**: Muss in der `setup()`-Funktion des Arduino-Sketches aufgerufen werden. Initialisiert:
   - Serielle Kommunikation mit 115200 Baud.
   - SSD1306 OLED-Display (128x64 Pixel, I2C-Interface) und setzt eine feste Schriftart (`ssd1306xled_font6x8`).
 
-#### Abhängigkeiten
+### Abhängigkeiten
 - `<Arduino.h>`: Für Serial-Funktionen.
 - `"ssd1306.h"` und `"ssd1306_console.h"`: Für OLED-Display-Unterstützung (aus der SSD1306-Bibliothek).
 
-#### Verwendung
+### Verwendung
 1. Füge `#include "myLogging.h"` in deinen Sketch ein.
 2. Rufe `setup_myLogging()` in `setup()` auf.
 3. Verwende die Makros im Code, z.B.:
@@ -377,40 +376,40 @@ Ein vordefiniertes Zeitformat ist verfügbar:
    ```
 4. Passe `#define LOG` an, um die Logging-Ebene zu steuern (z.B. auf 0 setzen für Produktionscode ohne Ausgaben).
 
-#### Hinweise
+### Hinweise
 - Die OLED-Ausgabe erfolgt über die `console`, die automatisch scrollt und formatiert.
 - Bei deaktiviertem Logging (LOG = 0) werden die Makros zu No-Ops kompiliert, um Performance zu sparen.
 - Sicherstellen, dass das OLED-Display korrekt angeschlossen ist (Standard-I2C-Pins: SDA=21, SCL=22 auf ESP32-Boards wie TTGO LoRa32).
 
 Diese Utility ist ideal für Debugging und Benutzerfeedback in IoT-Projekten mit Displays. Für erweiterte Funktionen (z.B. Datei-Logging) kann sie angepasst werden.
 
-### myButton.h - Button-Bibliothek für Arduino
+## myButton.h - Button-Bibliothek für Arduino
 
-#### Übersicht
+### Übersicht
 Die Header-Datei `myButton.h` stellt eine einfache Button-Klasse für Arduino-Projekte bereit, die Tastenbetätigungen mit Entprellfunktion (Debounce) behandelt. Sie ermöglicht die Erkennung von Tasten-Druck, Entprellung und -Loslassen, um zuverlässige Eingaben in Embedded-Systemen zu gewährleisten. Dies ist besonders nützlich für ESP32-Boards mit mehreren Buttons, um falsche Auslösungen durch mechanische Schaltvorgänge zu vermeiden.
 
 Die Klasse integriert sich nahtlos in Arduino-Sketches und nutzt die `myLogging.h`-Bibliothek für optionale Debug-Ausgaben.
 
-#### Funktionen und Methoden
+### Funktionen und Methoden
 Die Button-Funktionalität basiert auf einer State-Machine, die kontinuierlich in der `loop()`-Methode aktualisiert wird. Die Entprellzeit ist konfigurierbar.
 
-##### Konstruktor
+#### Konstruktor
 - `myButton(byte pin, unsigned long debounceDelay=400)`: Erstellt ein Button-Objekt für den angegebenen Pin. `debounceDelay` gibt die Entprellzeit in Millisekunden an (Standard: 400 ms). Der Pin wird automatisch als INPUT konfiguriert.
 
-##### Öffentliche Methoden
+#### Öffentliche Methoden
 - `boolean iPressed()`: Gibt `true` zurück, wenn der Button gerade gedrückt wurde (sofortige Erkennung).
 - `boolean isDebounced()`: Gibt `true` zurück, wenn der Button gedrückt und die Entprellzeit abgelaufen ist.
 - `boolean isReleased()`: Gibt `true` zurück, wenn der Button losgelassen wurde (nach Entprellung). Diese Methode setzt den Release-Status zurück, um Mehrfachauslösungen zu vermeiden.
 - `void loop()`: Muss regelmäßig aufgerufen werden, um den Button-Status zu aktualisieren. Wird automatisch von den anderen Methoden aufgerufen, kann aber manuell verwendet werden.
 
-##### Geschützte Variablen
+#### Geschützte Variablen
 - `unsigned long lastPressTime`: Zeitstempel des letzten Drucks (für Entprellung).
 
-#### Abhängigkeiten
+### Abhängigkeiten
 - `<Arduino.h>`: Für `digitalRead`, `pinMode` und `millis`.
 - `"myLogging.h"`: Für optionale Info-Logs (z.B. `infof` für Debug-Ausgaben).
 
-#### Verwendung
+### Verwendung
 1. Füge `#include "myButton.h"` in deinen Sketch ein.
 2. Erstelle ein Button-Objekt, z.B.: `myButton btn(36);`
 3. Rufe in `loop()` die Methoden auf, z.B.:
@@ -421,7 +420,7 @@ Die Button-Funktionalität basiert auf einer State-Machine, die kontinuierlich i
    ```
 4. Passe die Entprellzeit an, falls nötig: `myButton btn(36, 200);`
 
-#### Hinweise
+### Hinweise
 - Die Klasse geht von einem Pull-up-Widerstand aus (Button zieht auf LOW bei Druck).
 - Logs werden nur ausgegeben, wenn `LOG > 0` in `myLogging.h` aktiviert ist.
 - Für mehrere Buttons erstelle separate Objekte.
