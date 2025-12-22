@@ -62,7 +62,7 @@ Das Ganze ist ein Wenig vereinfacht. Hinzu kommen folgende Komponenten:
 Im The Things Network werden zwar keine Daten gespeichert aber es lässt sich der Datenverkehr live beobachten. Hier für das Testgerät:
 <img width="1366" alt="TTN Testgerät" src="https://github.com/user-attachments/assets/d74a949b-62bd-47ec-a218-fc66ec1e1077" />
 
-# Sensor und Anzeigebox - Hardware
+# Hardware - Sensor und Anzeigebox
 Heiko hat sich um die ganze 'Mechanik' gekümmert. Er hat die Leerrohre und Kabel verlegt sowie Gehäuse und Sensor angebracht. Die Elektronik haben wir zwei Mal aufgebaut, einmal als Testschaltung auf einem Steckerboard zum Üben und Debuggen von Fehlern und dann ordentlich auf einer Platine für die Sensorbox. Deshalb sind viele Komponenten doppelt beschafft worden. Langfristig kann die Testschaltung auch als Ersatzteillieferant dienen. Das war uns wichtig, da es bei günstigen Komponenten oft schwierig ist nach ein paar Jahren baugleichen Ersatz zu besorgen und wir dann nicht wieder in die Entwicklung gehen wollen.
 
 Folgende Elektronikteile wurden Benötigt:
