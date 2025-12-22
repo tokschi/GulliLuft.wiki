@@ -15,7 +15,7 @@ https://thingspeak.mathworks.com/channels/2725739
 Wer life benachrichtigt werden möchte trägt sich bitte in diese Google Group ein:
 https://groups.google.com/g/wasserstandamufer
 
-<img width="1366" height="768" alt="Thingspeak Channel" src="https://github.com/user-attachments/assets/c4a45ab8-dd22-456e-9fe7-3ca5dde41def" />
+<img width="1366" alt="Thingspeak Channel" src="https://github.com/user-attachments/assets/c4a45ab8-dd22-456e-9fe7-3ca5dde41def" />
 
 Hier eine kurze Erklärung zu den Kacheln:
 * Übersicht, mit den aktuellen Daten und deren Veränderung am letzten Tag. Bei rund 260cm ist der Gulli leer. Der Wert kann je nach Temperatur und Luftfeuchte um 2 bis 3cm schwanken.
@@ -61,7 +61,7 @@ Das Ganze ist ein Wenig vereinfacht. Hinzu kommen folgende Komponenten:
 * Heiko und ich bekommen Fehlermails von Thingspeak, wenn die Datenübertragung aussetzen würde.
 
 Im The Things Network werden zwar keine Daten gespeichert aber es lässt sich der Datenverkehr live beobachten. Hier für das Testgerät:
-<img width="1366" height="741" alt="TTN Testgerät" src="https://github.com/user-attachments/assets/d74a949b-62bd-47ec-a218-fc66ec1e1077" />
+<img width="1366" alt="TTN Testgerät" src="https://github.com/user-attachments/assets/d74a949b-62bd-47ec-a218-fc66ec1e1077" />
 
 ## Sensor und Anzeigebox - Hardware
 Heiko hat sich um die ganze 'Mechanik' gekümmert. Er hat die Leerrohre und Kabel verlegt sowie Gehäuse und Sensor angebracht. Die Elektronik haben wir zwei Mal aufgebaut, einmal als Testschaltung auf einem Steckerboard zum Üben und Debuggen von Fehlern und dann ordentlich auf einer Platine für die Sensorbox. Deshalb sind viele Komponenten doppelt beschafft worden. Langfristig kann die Testschaltung auch als Ersatzteillieferant dienen. Das war uns wichtig, da es bei günstigen Komponenten oft schwierig ist nach ein paar Jahren baugleichen Ersatz zu besorgen und wir dann nicht wieder in die Entwicklung gehen wollen.
@@ -111,11 +111,11 @@ Die SD-Karte ist aktuell nicht implementiert. So würde die SPI Doppelbelegung a
 | **CS** (Chip Select) LED-Matrix | `CS_PIN` | **12** | GP1O12 |
 
 Das Ganze ist wie folgt verschaltet:
-<img width="2349" height="1326" alt="Gulli-Steckzeichnung" src="https://github.com/user-attachments/assets/0677e494-dd4c-4921-9876-0dac67bb7113" />
+<img width="2349" alt="Gulli-Steckzeichnung" src="https://github.com/user-attachments/assets/0677e494-dd4c-4921-9876-0dac67bb7113" />
 Die Buttons mit den Pull-Up Widerständen sind auf der Testschaltung nicht implementiert und hier nur angedeutet. Zum Schalten müssen die Pins auf Masse gezogen werden, sonst eigentlich auf VCC.
 Wichtig ist hier die Verbindung von Pin 25 mit GND. Das Signalisiert der SW, dass das Board im Testmodus ist und versendet die Daten nur an das Test TTN Device. Dadurch werden beim Testen die produktiven Daten nicht gestört.
 
-<img width="705" height="493" alt="Testaufbau." src="https://github.com/user-attachments/assets/8ae4dc73-6f73-4a3b-941d-756301f4cd97" />
+<img width="705" alt="Testaufbau." src="https://github.com/user-attachments/assets/8ae4dc73-6f73-4a3b-941d-756301f4cd97" />
 
 Das Netzteil liegt absichtlich in der Kabelrolle um die Übertragung etwas zu stören. Das machte aber keine Probleme. 
 
