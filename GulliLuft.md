@@ -1,7 +1,7 @@
 https://thingspeak.mathworks.com/channels/2725739
 
 # Übersicht
-Gulliluft ist ein Projekt zum Messen des Wasserstands im Gulli der Tiefgarage unseres Hauses. Es nutzt Unltraschall zum Ermitteln des Verbleibenden Abstands zwischen Wasseroberfläche und Gullideckel. 
+Gulliluft ist ein Projekt zum Messen des Wasserstands im Gulli der Tiefgarage unseres Hauses. Es nutzt Ultraschall zum Ermitteln des Verbleibenden Abstands zwischen Wasseroberfläche und Gullideckel. 
 Der Wasserstand wird an der Tiefgarageneinfahrt an einem großen Display angezeigt und per The Things Network (LoRaWAN) ins Internet eingespielt. Die Daten werden auf Thingspeak gesammelt und können dort von jedem life eingesehen werden. Zur Übersicht werden dort auch die letzten Regendaten und der Elbpegel mit angezeigt.
 Wer möchte kann sich in einer Google Group anmelden um Mails zu erhalten wenn der Wasserstand stark ansteigt oder bedrohlich hoch ist.
 
