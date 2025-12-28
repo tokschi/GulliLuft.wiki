@@ -11,7 +11,7 @@ Hier noch ein paar Bilder vom Projekt: https://drive.google.com/drive/folders/10
 Bitte einfach einen Favorit auf die folgende Webseite anlegen und regelmäig vorbeischauen:
 https://thingspeak.mathworks.com/channels/2725739
 
-Wer life benachrichtigt werden möchte trägt sich bitte in diese Google Group ein:
+Wer live benachrichtigt werden möchte trägt sich bitte in diese Google Group ein:
 https://groups.google.com/g/wasserstandamufer
 
 <img width="1366" alt="Thingspeak Channel" src="https://github.com/user-attachments/assets/c4a45ab8-dd22-456e-9fe7-3ca5dde41def" />
