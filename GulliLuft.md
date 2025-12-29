@@ -90,9 +90,9 @@ Verwendete Pins des TTGO LoRa32 V2.1.6 Boards
 | Funktion im Code | Pin-Name im Code | GPIO Pin-Nummer | Pin-Bezeichnung auf dem Board | Anmerkungen |
 | :--- | :--- | :--- | :--- | :--- |
 | **Betriebsmodus** | `PIN_DEVELOP` | **25** | GP1O25 / ADC2_8 / DAC2 / LED | Test/Produktionsmodus-Schalter. |
-| **Taste 1** | `BUTTON1_PIN` | **36** | GP1O36 / ADC1_0 | Custom Button 1. |
-| **Taste 2** | `BUTTON2_PIN` | **39** | GP1O39 / ADC1_3 | Custom Button 2. |
-| **Taste 3** | `BUTTON2_RST` | **33** | RST             | Reset Button |
+| **Taste 1** | `BUTTON1_PIN` | **36** | GP1O36 / ADC1_0 | blau, Custom Button 1. |
+| **Taste 2** | `BUTTON2_PIN` | **39** | GP1O39 / ADC1_3 | gelb, Custom Button 2. |
+| **Taste 3** | `BUTTON2_RST` | **33** | RST             | rot,  Reset Button |
 | **RS485 RX** | `RXD2` | **00** | GPIO00 | Serial 2 für den Abstandssensor |
 | **RS485 TX** | `TXD2` | **04** | GPIO04 | Serial 2 für den Abstandssensor |
 | **SDA** | keiner, Standard | **21** | GPIO21 / SDA | Standart I2C Port für das RTC-Clock Modul |
